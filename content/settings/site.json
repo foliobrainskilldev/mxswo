@@ -1,0 +1,15 @@
+{
+  "site_name": "Guía Apuestas MX",
+  "site_url": "https://SEU-DOMINIO.mx",
+  "logo": "/images/logo.svg",
+  "favicon": "/images/favicon.svg",
+  "og_default_image": "/images/og-default.svg",
+  "locale": "es-MX",
+  "cloudflare_analytics_token": "",
+  "affiliate_disclosure_short": "Aviso de transparencia: podemos recibir una comisión comercial si te registras desde nuestro enlace de socio destacado (#1). Los operadores en las posiciones 2 a 5 enlazan directamente a sus sitios oficiales sin afiliación.",
+  "footer_legal_text": "Guía Apuestas MX es un portal informativo independiente dirigido a adultos en México. No operamos juegos de azar ni recibimos apuestas. Verifica siempre los términos, condiciones y vigencia de licencias directamente en el sitio de cada operador antes de registrarte.",
+  "age_notice_text": "Sitio exclusivo para mayores de 18 años residentes en México.",
+  "responsible_gambling_text": "El juego es una forma de entretenimiento y conlleva riesgo financiero. Nunca apuestes dinero que necesites para gastos básicos, fija límites de tiempo y presupuesto y busca apoyo profesional si sientes pérdida de control.",
+  "responsible_gambling_helpline": "[VERIFICAR] Línea de la Vida / CONASAMA México (teléfono y enlace oficial verificados)",
+  "contact_email": "[VERIFICAR] contacto@tu-dominio.mx"
+}

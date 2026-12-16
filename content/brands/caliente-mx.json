@@ -1,0 +1,35 @@
+{
+  "name": "Caliente.mx",
+  "slug": "caliente-mx",
+  "rank": 2,
+  "is_affiliate": false,
+  "affiliate_url": "",
+  "direct_url": "https://www.caliente.mx/",
+  "logo": "/images/brands/caliente-mx.svg",
+  "badge": "Operador consolidado en México",
+  "bonus_headline": "[VERIFICAR] Bono de bienvenida y promociones deportivas en MXN",
+  "bonus_details": "[VERIFICAR] Consultar monto vigente, bono sin depósito o por primer ingreso, rollover y restricciones directamente en Caliente.mx.",
+  "rating": 4.6,
+  "payment_methods": [
+    "OXXO",
+    "SPEI",
+    "Tarjeta",
+    "Transferencia"
+  ],
+  "min_deposit": "[VERIFICAR] MXN",
+  "withdrawal_time": "[VERIFICAR] (SPEI / transferencia bancaria)",
+  "app_android": true,
+  "app_ios": true,
+  "license_info": "[VERIFICAR LICENCIA/PERMISO] Confirmar número de permiso SEGOB vigente en el pie de página de Caliente.mx",
+  "pros": [
+    "Marca ampliamente reconocida en el mercado mexicano con cobertura destacada de Liga MX",
+    "Acepta métodos locales habituales como OXXO, SPEI y tarjetas bancarias [VERIFICAR]",
+    "Aplicaciones nativas disponibles para dispositivos Android e iOS"
+  ],
+  "cons": [
+    "Los requisitos de liberación de promociones varían según el tipo de bono",
+    "La verificación documental (KYC) es obligatoria antes de procesar retiros"
+  ],
+  "short_review": "Caliente.mx es una de las casas de apuestas más conocidas en México, orientada al público local con apuestas deportivas, casino y pagos en pesos mexicanos. Enlace directo a su sitio oficial sin afiliación.",
+  "last_verified": "2026-12-15"
+}

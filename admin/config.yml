@@ -1,0 +1,550 @@
+# ==============================================================================
+# CONFIGURAÇÃO DO SVELTIA CMS
+# Labels e instruções em português; conteúdo salvo em espanhol mexicano (es-MX).
+# Substitua os placeholders abaixo antes de colocar em produção:
+#   - USUARIO/REPOSITORIO  -> dono e nome do repositório no GitHub
+#   - SEU-WORKER           -> subdomínio do Worker sveltia-cms-auth no Cloudflare
+#   - SEU-DOMINIO.mx       -> domínio final do site em produção
+# ==============================================================================
+
+backend:
+  name: github
+  repo: USUARIO/REPOSITORIO
+  branch: main
+  base_url: https://SEU-WORKER.workers.dev
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://SEU-DOMINIO.mx
+display_url: https://SEU-DOMINIO.mx
+
+locale: pt
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ----------------------------------------------------------------------------
+  # 1) MARCAS (exatamente 5 arquivos JSON em content/brands)
+  # Regra validada pelo build:
+  #   - Ranks 1 a 5 sem repetição
+  #   - Rank 1: is_affiliate = true e affiliate_url preenchida
+  #   - Ranks 2 a 5: is_affiliate = false e direct_url preenchida
+  # ----------------------------------------------------------------------------
+  - name: brands
+    label: Marcas
+    label_singular: Marca
+    description: "Gerencie as EXATAMENTE 5 marcas exibidas na tabela comparativa. O 1º lugar deve ser afiliado (affiliate_url) e os lugares 2 a 5 devem ter link direto sem afiliação (direct_url)."
+    folder: content/brands
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "#{{rank}} — {{name}}"
+    sortable_fields:
+      - rank
+      - name
+      - rating
+      - last_verified
+    fields:
+      - label: Nome da marca
+        name: name
+        widget: string
+        hint: "Ex.: 1win, Caliente.mx, Bet365 México"
+
+      - label: Slug (identificador na URL)
+        name: slug
+        widget: string
+        pattern:
+          - "^[a-z0-9-]+$"
+          - "Use apenas letras minúsculas, números e hífens (sem espaços ou acentos)."
+        hint: "Usado também no redirecionamento /go/<slug> quando for afiliado."
+
+      - label: Posição no ranking (1 a 5)
+        name: rank
+        widget: number
+        value_type: int
+        min: 1
+        max: 5
+        hint: "Deve ser único entre 1 e 5. Apenas a posição 1 pode ser afiliada."
+
+      - label: É link de afiliado?
+        name: is_affiliate
+        widget: boolean
+        default: false
+        hint: "Ative SOMENTE para a marca na posição 1. Para posições 2 a 5, mantenha desativado."
+
+      # Nota técnica: Sveltia CMS ainda não oculta campos planos irmãos por condição booleana.
+      # Preencha affiliate_url apenas quando "É link de afiliado?" estiver ativo e direct_url
+      # apenas quando estiver desativado. O script scripts/lib/validate.js bloqueia o build
+      # caso a regra de afiliação/rank seja violada.
+      - label: URL de afiliado (somente se for afiliado — posição 1)
+        name: affiliate_url
+        widget: string
+        required: false
+        hint: "Obrigatória quando 'É link de afiliado?' = true. No HTML será renderizada como /go/<slug>."
+
+      - label: URL direta oficial (somente se NÃO for afiliado — posições 2 a 5)
+        name: direct_url
+        widget: string
+        required: false
+        hint: "Obrigatória quando 'É link de afiliado?' = false. Deixe vazio na posição 1."
+
+      - label: Logotipo da marca
+        name: logo
+        widget: image
+        hint: "Prefira WebP ou SVG leve com fundo transparente (recomendado 240x80)."
+
+      - label: Selo / Destaque curto (es-MX)
+        name: badge
+        widget: string
+        required: false
+        hint: "Ex.: Mejor Bono de Bienvenida y Retiros Rápidos"
+
+      - label: Título do bônus (es-MX)
+        name: bonus_headline
+        widget: string
+        hint: "Resumo curto do bônus exibido na tabela. Use [VERIFICAR] se não houver dado confirmado."
+
+      - label: Detalhes do bônus (es-MX)
+        name: bonus_details
+        widget: text
+        hint: "Condições principais do bônus, rollover e prazos verificados."
+
+      - label: Avaliação (0.0 a 5.0)
+        name: rating
+        widget: number
+        value_type: float
+        min: 0
+        max: 5
+        step: 0.1
+        hint: "Nota editorial de 0 a 5 com passo de 0.1."
+
+      - label: Métodos de pagamento aceitos
+        name: payment_methods
+        widget: select
+        multiple: true
+        options:
+          - OXXO
+          - SPEI
+          - Tarjeta
+          - Transferencia
+          - Cripto
+          - Otros
+        hint: "Selecione todos os métodos confirmados no México."
+
+      - label: Depósito mínimo (es-MX)
+        name: min_deposit
+        widget: string
+        hint: "Ex.: [VERIFICAR] MXN"
+
+      - label: Tempo estimado de saque (es-MX)
+        name: withdrawal_time
+        widget: string
+        hint: "Ex.: [VERIFICAR] (SPEI / transferencia)"
+
+      - label: Possui App Android?
+        name: app_android
+        widget: boolean
+        default: true
+
+      - label: Possui App iOS?
+        name: app_ios
+        widget: boolean
+        default: true
+
+      - label: Informações de licença / permissão (es-MX)
+        name: license_info
+        widget: string
+        hint: "Informe o número de licença/permissão confirmado ou mantenha [VERIFICAR LICENCIA/PERMISO]."
+
+      - label: Pontos positivos (es-MX)
+        name: pros
+        widget: list
+        allow_add: true
+        field:
+          label: Ponto positivo
+          name: item
+          widget: string
+
+      - label: Pontos negativos (es-MX)
+        name: cons
+        widget: list
+        allow_add: true
+        field:
+          label: Ponto negativo
+          name: item
+          widget: string
+
+      - label: Resumo / Mini-review (es-MX)
+        name: short_review
+        widget: text
+        hint: "Parágrafo curto e neutro sobre a marca para cards e blocos de destaque."
+
+      - label: Data da última verificação
+        name: last_verified
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Data em que bônus, pagamentos e licença foram verificados pela última vez."
+
+  # ----------------------------------------------------------------------------
+  # 2) PÁGINAS (arquivos Markdown com frontmatter em content/pages)
+  # ----------------------------------------------------------------------------
+  - name: pages
+    label: Páginas
+    label_singular: Página
+    description: "Páginas de conteúdo nos 4 pilares (pagamentos, review/bônus, app e institucional). Todo o texto público deve estar em espanhol mexicano (es-MX)."
+    folder: content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{pillar}})"
+    sortable_fields:
+      - title
+      - pillar
+      - updated_at
+      - published_at
+    fields:
+      - label: Título interno / Navegação (es-MX)
+        name: title
+        widget: string
+        hint: "Usado nos breadcrumbs, listas e links internos."
+
+      - label: Meta Title SEO (máx. 60 caracteres — es-MX)
+        name: meta_title
+        widget: string
+        pattern:
+          - "^.{1,60}$"
+          - "O Meta Title deve ter entre 1 e 60 caracteres."
+        hint: "Aparece na aba do navegador e nos resultados do Google."
+
+      - label: Meta Description SEO (máx. 155 caracteres — es-MX)
+        name: meta_description
+        widget: text
+        pattern:
+          - "^.{1,155}$"
+          - "A Meta Description deve ter entre 1 e 155 caracteres."
+        hint: "Resumo persuasivo e informativo para o snippet do Google."
+
+      - label: Título principal H1 (es-MX)
+        name: h1
+        widget: string
+        hint: "Cabeçalho principal visível no topo da página."
+
+      - label: Introdução curta (es-MX)
+        name: intro
+        widget: text
+        hint: "Parágrafo de abertura exibido logo abaixo do H1."
+
+      - label: Pilar de conteúdo
+        name: pillar
+        widget: select
+        options:
+          - label: "Pagamentos locais (OXXO / SPEI)"
+            value: pagos
+          - label: "Review e Bônus"
+            value: resena-bonos
+          - label: "App (APK Android / iOS)"
+            value: app
+          - label: "Institucional / Confiança (EEAT)"
+            value: institucional
+
+      - label: Tipo de Schema JSON-LD
+        name: schema_type
+        widget: select
+        default: Article
+        options:
+          - label: "Article (guias e tutoriais)"
+            value: Article
+          - label: "Review (análise de marca)"
+            value: Review
+          - label: "WebPage (páginas institucionais)"
+            value: WebPage
+
+      - label: Imagem principal (opcional)
+        name: hero_image
+        widget: image
+        required: false
+        hint: "Envie imagem em WebP para melhor performance no mobile."
+
+      - label: Data de publicação
+        name: published_at
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+
+      - label: Data da última atualização
+        name: updated_at
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Usada na tag <lastmod> do sitemap e exibida ao leitor."
+
+      - label: Exibir tabela comparativa Top 5?
+        name: show_comparison_table
+        widget: boolean
+        default: false
+
+      - label: Marca em destaque (opcional)
+        name: featured_brand
+        widget: relation
+        collection: brands
+        search_fields:
+          - name
+          - slug
+        value_field: slug
+        display_fields:
+          - name
+        required: false
+        hint: "Exibe o card detalhado desta marca e a referencia no Schema Review."
+
+      - label: Perguntas frequentes — FAQ (es-MX)
+        name: faq
+        widget: list
+        required: false
+        allow_add: true
+        summary: "{{fields.question}}"
+        fields:
+          - label: Pergunta (es-MX)
+            name: question
+            widget: string
+          - label: Resposta (es-MX)
+            name: answer
+            widget: text
+
+      - label: Não indexar no Google (noindex)?
+        name: noindex
+        widget: boolean
+        default: false
+        hint: "Quando ativo, adiciona meta robots noindex, follow e remove a página do sitemap.xml."
+
+      - label: Exibir no rodapé?
+        name: show_in_footer
+        widget: boolean
+        default: false
+
+      - label: Conteúdo principal (Markdown — es-MX)
+        name: body
+        widget: markdown
+        hint: "Use títulos H2 (##) e H3 (###) para gerar automaticamente o sumário (TOC)."
+
+  # ----------------------------------------------------------------------------
+  # 3) CONFIGURAÇÕES (singletons JSON em content/settings)
+  # ----------------------------------------------------------------------------
+  - name: settings
+    label: Configurações
+    description: "Configurações globais do site, menus de navegação e conteúdo da página inicial."
+    files:
+      - name: site
+        label: Configurações do Site
+        file: content/settings/site.json
+        format: json
+        fields:
+          - label: Nome do site
+            name: site_name
+            widget: string
+
+          - label: URL canônica do site (sem barra final)
+            name: site_url
+            widget: string
+            hint: "Fallback quando a variável de ambiente SITE_URL não estiver definida."
+
+          - label: Logotipo do site
+            name: logo
+            widget: image
+
+          - label: Favicon
+            name: favicon
+            widget: image
+
+          - label: Imagem Open Graph padrão
+            name: og_default_image
+            widget: image
+            hint: "Recomendado 1200x630 em WebP ou PNG/JPG para compartilhamentos."
+
+          - label: Idioma / Locale
+            name: locale
+            widget: string
+            default: "es-MX"
+
+          - label: Token do Cloudflare Web Analytics (opcional)
+            name: cloudflare_analytics_token
+            widget: string
+            required: false
+            hint: "Deixe em branco para não injetar o beacon do Cloudflare Web Analytics."
+
+          - label: Aviso curto de afiliação — acima da tabela (es-MX)
+            name: affiliate_disclosure_short
+            widget: text
+            hint: "Exibido imediatamente acima da tabela comparativa com link para /aviso-de-afiliados/."
+
+          - label: Texto legal do rodapé (es-MX)
+            name: footer_legal_text
+            widget: text
+
+          - label: Aviso de maioridade +18 (es-MX)
+            name: age_notice_text
+            widget: string
+
+          - label: Texto de Jogo Responsável (es-MX)
+            name: responsible_gambling_text
+            widget: text
+
+          - label: Linha de ajuda local verificada no México (es-MX)
+            name: responsible_gambling_helpline
+            widget: string
+            required: false
+            hint: "Informe o telefone/site oficial verificado de apoio à ludopatia no México ou mantenha [VERIFICAR]."
+
+          - label: E-mail de contato editorial
+            name: contact_email
+            widget: string
+
+      - name: navigation
+        label: Navegação (Cabeçalho e Rodapé)
+        file: content/settings/navigation.json
+        format: json
+        fields:
+          - label: Links do menu principal (cabeçalho)
+            name: header_links
+            widget: list
+            allow_add: true
+            summary: "{{fields.label}} → {{fields.url}}"
+            fields:
+              - label: Texto do link (es-MX)
+                name: label
+                widget: string
+              - label: URL relativa
+                name: url
+                widget: string
+                hint: "Sempre comece e termine com barra. Ex.: /1win-mexico-opiniones/"
+
+          - label: Grupos de links do rodapé
+            name: footer_groups
+            widget: list
+            allow_add: true
+            summary: "{{fields.title}}"
+            fields:
+              - label: Título da coluna (es-MX)
+                name: title
+                widget: string
+              - label: Links da coluna
+                name: links
+                widget: list
+                allow_add: true
+                summary: "{{fields.label}} → {{fields.url}}"
+                fields:
+                  - label: Texto do link (es-MX)
+                    name: label
+                    widget: string
+                  - label: URL relativa
+                    name: url
+                    widget: string
+
+      - name: home
+        label: Página Inicial (Home)
+        file: content/settings/home.json
+        format: json
+        fields:
+          - label: Meta Title SEO da Home (máx. 60 caracteres — es-MX)
+            name: meta_title
+            widget: string
+            pattern:
+              - "^.{1,60}$"
+              - "Máximo de 60 caracteres."
+
+          - label: Meta Description SEO da Home (máx. 155 caracteres — es-MX)
+            name: meta_description
+            widget: text
+            pattern:
+              - "^.{1,155}$"
+              - "Máximo de 155 caracteres."
+
+          - label: Data da última atualização da Home
+            name: updated_at
+            widget: datetime
+            date_format: "YYYY-MM-DD"
+            time_format: false
+            format: "YYYY-MM-DD"
+
+          - label: Título principal H1 (es-MX)
+            name: hero_title
+            widget: string
+
+          - label: Subtítulo do Hero (es-MX)
+            name: hero_subtitle
+            widget: text
+
+          - label: Título da tabela comparativa (es-MX)
+            name: table_title
+            widget: string
+
+          - label: Texto introdutório da tabela (es-MX)
+            name: table_intro
+            widget: text
+
+          - label: Cards dos 4 pilares (es-MX)
+            name: pillar_cards
+            widget: list
+            allow_add: true
+            summary: "{{fields.title}}"
+            fields:
+              - label: Título do card (es-MX)
+                name: title
+                widget: string
+              - label: Descrição curta (es-MX)
+                name: description
+                widget: text
+              - label: URL de destino
+                name: url
+                widget: string
+              - label: Ícone semântico
+                name: icon
+                widget: select
+                options:
+                  - label: Pagamentos (cartão/dinheiro)
+                    value: payments
+                  - label: Review / Estrela
+                    value: review
+                  - label: App / Celular
+                    value: app
+                  - label: Escudo / Confiança
+                    value: trust
+
+          - label: Pontos de confiança — EEAT (es-MX)
+            name: trust_points
+            widget: list
+            allow_add: true
+            summary: "{{fields.title}}"
+            fields:
+              - label: Título (es-MX)
+                name: title
+                widget: string
+              - label: Descrição (es-MX)
+                name: description
+                widget: text
+
+          - label: Perguntas frequentes da Home — FAQ (es-MX)
+            name: faq
+            widget: list
+            allow_add: true
+            summary: "{{fields.question}}"
+            fields:
+              - label: Pergunta (es-MX)
+                name: question
+                widget: string
+              - label: Resposta (es-MX)
+                name: answer
+                widget: text

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Guía Apuestas MX — Top 5 Casas de Apuestas en México">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#1c466d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="72" y="72" width="220" height="44" rx="22" fill="#0e7a53"/>
+  <text x="182" y="101" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#ffffff">MÉXICO · es-MX</text>
+  <text x="72" y="230" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="60" font-weight="800" fill="#ffffff">Guía Apuestas MX</text>
+  <text x="72" y="305" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" font-weight="600" fill="#cfe4ff">Top 5 Casas de Apuestas en México</text>
+  <text x="72" y="365" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" fill="#e2eef8">Pagos locales OXXO y SPEI · Reseñas · App Android / iOS</text>
+  <rect x="72" y="485" width="1056" height="2" fill="rgba(255,255,255,0.2)"/>
+  <text x="72" y="542" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="600" fill="#86efac">+18 · Juego Responsable · Comparativa transparente e informativa</text>
+</svg>

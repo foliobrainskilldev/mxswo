@@ -1,0 +1,85 @@
+{
+  "header_links": [
+    {
+      "label": "Top 5 México",
+      "url": "/"
+    },
+    {
+      "label": "1win Opiniones",
+      "url": "/1win-mexico-opiniones/"
+    },
+    {
+      "label": "Pagos OXXO",
+      "url": "/casas-de-apuestas-oxxo-mexico/"
+    },
+    {
+      "label": "Retiros SPEI",
+      "url": "/casinos-online-spei-retiro-rapido/"
+    },
+    {
+      "label": "Bono 1win",
+      "url": "/codigo-promocional-1win-mexico/"
+    },
+    {
+      "label": "App 1win",
+      "url": "/descargar-1win-apk-android-mexico/"
+    }
+  ],
+  "footer_groups": [
+    {
+      "title": "Pagos y App en México",
+      "links": [
+        {
+          "label": "Casas de apuestas con OXXO",
+          "url": "/casas-de-apuestas-oxxo-mexico/"
+        },
+        {
+          "label": "Casinos con depósito y retiro SPEI",
+          "url": "/casinos-online-spei-retiro-rapido/"
+        },
+        {
+          "label": "Descargar 1win APK Android / iOS",
+          "url": "/descargar-1win-apk-android-mexico/"
+        }
+      ]
+    },
+    {
+      "title": "Reseñas y Bonos",
+      "links": [
+        {
+          "label": "Comparativa Top 5 México",
+          "url": "/"
+        },
+        {
+          "label": "1win México: Opiniones y análisis",
+          "url": "/1win-mexico-opiniones/"
+        },
+        {
+          "label": "Código promocional 1win México",
+          "url": "/codigo-promocional-1win-mexico/"
+        }
+      ]
+    },
+    {
+      "title": "Confianza y Legal",
+      "links": [
+        {
+          "label": "Sobre nosotros",
+          "url": "/sobre-nosotros/"
+        },
+        {
+          "label": "Aviso de afiliados",
+          "url": "/aviso-de-afiliados/"
+        },
+        {
+          "label": "Juego responsable (+18)",
+          "url": "/juego-responsable/"
+        },
+        {
+          "label": "Política de privacidad",
+          "url": "/politica-de-privacidad/"
+        }
+      ]
+    }
+  ]
+}

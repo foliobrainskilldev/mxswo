@@ -1,0 +1,19 @@
+{
+  "name": "apuestas-mexico-ssg",
+  "version": "1.0.0",
+  "description": "Sitio estático de comparación y guías de casas de apuestas para México (es-MX) con Sveltia CMS y Cloudflare Pages",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "validate": "node scripts/build.js --validate-only"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^14.1.4"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Bet365 México",
+  "slug": "bet365-mexico",
+  "rank": 3,
+  "is_affiliate": false,
+  "affiliate_url": "",
+  "direct_url": "https://www.bet365.mx/",
+  "logo": "/images/brands/bet365-mexico.svg",
+  "badge": "Amplia profundidad de mercados en vivo",
+  "bonus_headline": "[VERIFICAR] Oferta de bienvenida para nuevos clientes en México",
+  "bonus_details": "[VERIFICAR] Revisar créditos de apuesta vigentes, depósito mínimo calificable y plazo de validez directamente en bet365.mx.",
+  "rating": 4.5,
+  "payment_methods": [
+    "OXXO",
+    "SPEI",
+    "Tarjeta",
+    "Transferencia"
+  ],
+  "min_deposit": "[VERIFICAR] MXN",
+  "withdrawal_time": "[VERIFICAR] (según banco y método seleccionado)",
+  "app_android": true,
+  "app_ios": true,
+  "license_info": "[VERIFICAR LICENCIA/PERMISO] Confirmar número de permiso SEGOB vigente publicado en bet365.mx",
+  "pros": [
+    "Cobertura internacional muy amplia en fútbol, deportes americanos y apuestas en directo",
+    "Plataforma estable con apps oficiales para Android e iOS",
+    "Soporte para depósitos locales en México [VERIFICAR]"
+  ],
+  "cons": [
+    "El diseño denso de mercados puede requerir adaptación para usuarios principiantes",
+    "Condiciones específicas por método de pago al momento de solicitar retiros"
+  ],
+  "short_review": "Bet365 México destaca por la variedad de mercados deportivos y su estabilidad en apuestas en vivo, con operación localizada para usuarios mexicanos. Enlace directo oficial sin afiliación.",
+  "last_verified": "2026-12-15"
+}

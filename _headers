@@ -1,0 +1,36 @@
+# ==============================================================================
+# CABEÇALHOS HTTP — CLOUDFLARE PAGES
+# Documentação: https://developers.cloudflare.com/pages/configuration/headers/
+#
+# IMPORTANTE ANTES DE PUBLICAR:
+# No bloco /admin/* abaixo, substitua `https://SEU-WORKER.workers.dev` pela URL
+# real do seu Worker `sveltia-cms-auth` (ex.: https://sveltia-auth.sua-conta.workers.dev).
+# ==============================================================================
+
+# 1) Cabeçalhos globais de segurança para todo o site público
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# 2) Cache longo imutável para CSS e JS versionados com hash
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 3) Cache moderado para imagens estáticas
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# 4) Proteção extra contra indexação nas rotas de redirecionamento de afiliados
+/go/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# 5) Bloco separado para o Sveltia CMS (/admin/*)
+# Permite apenas CDN oficial do Sveltia (unpkg), API/mídia do GitHub e Worker de OAuth
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://unpkg.com https://api.github.com https://github.com https://raw.githubusercontent.com https://SEU-WORKER.workers.dev; frame-src 'self' https://github.com https://SEU-WORKER.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com https://SEU-WORKER.workers.dev; frame-ancestors 'none'

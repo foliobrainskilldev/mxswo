@@ -1,0 +1,35 @@
+{
+  "name": "Playdoit",
+  "slug": "playdoit",
+  "rank": 5,
+  "is_affiliate": false,
+  "affiliate_url": "",
+  "direct_url": "https://www.playdoit.mx/",
+  "logo": "/images/brands/playdoit.svg",
+  "badge": "Alternativa local enfocada en México",
+  "bonus_headline": "[VERIFICAR] Promoción de bienvenida en pesos mexicanos",
+  "bonus_details": "[VERIFICAR] Consultar términos, rollover, deportes elegibles y fechas de vigencia directamente en playdoit.mx.",
+  "rating": 4.2,
+  "payment_methods": [
+    "OXXO",
+    "SPEI",
+    "Tarjeta",
+    "Transferencia"
+  ],
+  "min_deposit": "[VERIFICAR] MXN",
+  "withdrawal_time": "[VERIFICAR] (SPEI / transferencia bancaria)",
+  "app_android": true,
+  "app_ios": true,
+  "license_info": "[VERIFICAR LICENCIA/PERMISO] Confirmar número de permiso SEGOB vigente en playdoit.mx",
+  "pros": [
+    "Operación enfocada al mercado mexicano con cuenta y promociones en MXN",
+    "Compatible con métodos locales como SPEI y tiendas de conveniencia [VERIFICAR]",
+    "Navegación sencilla desde dispositivos móviles"
+  ],
+  "cons": [
+    "Menor historial internacional comparado con operadores de presencia global",
+    "Conviene verificar límites de retiro y disponibilidad de mercados en vivo antes de depositar"
+  ],
+  "short_review": "Playdoit es una opción enfocada en el público mexicano que reúne apuestas deportivas y casino con métodos de pago locales en pesos. Enlace directo oficial sin afiliación.",
+  "last_verified": "2026-12-15"
+}

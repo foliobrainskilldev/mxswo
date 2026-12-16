@@ -1,0 +1,38 @@
+{
+  "name": "1win",
+  "slug": "1win",
+  "rank": 1,
+  "is_affiliate": true,
+  "affiliate_url": "https://1win-afiliado-placeholder.example/?ref=VERIFICAR",
+  "direct_url": "",
+  "logo": "/images/brands/1win.svg",
+  "badge": "Mejor Bono de Bienvenida y Retiros Rápidos [VERIFICAR]",
+  "bonus_headline": "[VERIFICAR] Bono de bienvenida para nuevos usuarios en México",
+  "bonus_details": "[VERIFICAR] Confirmar porcentaje vigente, tope en MXN, depósitos incluidos, requisitos de rollover y vigencia directamente en los términos oficiales de 1win.",
+  "rating": 4.8,
+  "payment_methods": [
+    "OXXO",
+    "SPEI",
+    "Tarjeta",
+    "Transferencia",
+    "Cripto"
+  ],
+  "min_deposit": "[VERIFICAR] MXN",
+  "withdrawal_time": "[VERIFICAR] (según método y verificación KYC)",
+  "app_android": true,
+  "app_ios": true,
+  "license_info": "[VERIFICAR LICENCIA/PERMISO] Licencia internacional declarada por el operador (confirmar número vigente y estatus regulatorio en México)",
+  "pros": [
+    "Catálogo amplio de apuestas deportivas y juegos de casino en una sola cuenta",
+    "Compatibilidad con pagos populares en México como OXXO, SPEI y criptomonedas [VERIFICAR]",
+    "Versión móvil ágil con acceso para Android (APK) e iOS",
+    "Interfaz disponible en español con navegación sencilla desde el celular"
+  ],
+  "cons": [
+    "La descarga en Android se realiza mediante archivo APK fuera de Google Play",
+    "Las condiciones del bono y los tiempos de retiro deben revisarse en los T&C antes de depositar",
+    "Verificar estatus de permiso local SEGOB frente a licencia internacional [VERIFICAR LICENCIA/PERMISO]"
+  ],
+  "short_review": "1win encabeza nuestra comparativa para México por reunir apuestas deportivas, casino en línea, acceso móvil para Android/iOS y opciones de pago pensadas para usuarios mexicanos. Antes de registrarte, revisa siempre los términos actuales del bono y los requisitos de verificación.",
+  "last_verified": "2026-12-15"
+}

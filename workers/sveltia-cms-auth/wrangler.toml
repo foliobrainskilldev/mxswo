@@ -1,0 +1,22 @@
+# ==============================================================================
+# WRANGLER.TOML — Referência para deploy do Worker `sveltia-cms-auth`
+# Repositório oficial: https://github.com/sveltia/sveltia-cms-auth
+#
+# IMPORTANTE:
+# Nunca grave segredos (GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET) neste arquivo.
+# Cadastre-os via `npx wrangler secret put <NOME>` ou no painel do Cloudflare.
+# ==============================================================================
+
+name = "sveltia-cms-auth"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# Domínios autorizados a iniciar login OAuth (opcional como var pública ou secret):
+# Se preferir manter restrito, defina ALLOWED_DOMAINS também via `wrangler secret put`.
+# Exemplo de valor: "seu-dominio.mx,seu-projeto.pages.dev"
+[vars]
+ALLOWED_DOMAINS = "SEU-DOMINIO.mx"

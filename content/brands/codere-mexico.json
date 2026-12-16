@@ -1,0 +1,36 @@
+{
+  "name": "Codere México",
+  "slug": "codere-mexico",
+  "rank": 4,
+  "is_affiliate": false,
+  "affiliate_url": "",
+  "direct_url": "https://www.codere.mx/",
+  "logo": "/images/brands/codere-mexico.svg",
+  "badge": "Presencia física y plataforma en línea",
+  "bonus_headline": "[VERIFICAR] Bono de bienvenida para apuestas deportivas o casino",
+  "bonus_details": "[VERIFICAR] Confirmar estructura del bono por depósitos, cuotas mínimas y vigencia en los términos oficiales de codere.mx.",
+  "rating": 4.4,
+  "payment_methods": [
+    "OXXO",
+    "SPEI",
+    "Tarjeta",
+    "Transferencia",
+    "Otros"
+  ],
+  "min_deposit": "[VERIFICAR] MXN",
+  "withdrawal_time": "[VERIFICAR] (transferencia SPEI o cobro autorizado)",
+  "app_android": true,
+  "app_ios": true,
+  "license_info": "[VERIFICAR LICENCIA/PERMISO] Confirmar número de permiso SEGOB vigente en codere.mx",
+  "pros": [
+    "Presencia consolidada en México tanto en formato digital como en establecimientos físicos",
+    "Opciones de pago en efectivo y transferencias bancarias locales [VERIFICAR]",
+    "Apps móviles disponibles para Android e iOS"
+  ],
+  "cons": [
+    "El catálogo de algunos deportes de nicho puede ser menor frente a operadores globales",
+    "Es necesario confirmar los límites y tiempos vigentes por método de retiro"
+  ],
+  "short_review": "Codere México combina trayectoria en el país con plataforma de apuestas deportivas y casino en pesos mexicanos, ofreciendo alternativas de depósito locales. Enlace directo oficial sin afiliación.",
+  "last_verified": "2026-12-15"
+}
