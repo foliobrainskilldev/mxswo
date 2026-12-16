@@ -1,105 +1,109 @@
 /**
- * Template da Página Inicial (Mocaplay).
- * Estrutura visual de portal de notícias esportivas.
+ * Template das páginas internas (Estilo Notícia / Reportagem).
  */
 
 import { escapeHtml, escapeAttr, formatDateEsMx } from './escape.js';
 import { renderLayout } from './layout.js';
+import { buildPageBreadcrumbs, renderBreadcrumbs } from './breadcrumbs.js';
+import { renderToc } from './toc.js';
 import { renderComparisonTable } from './comparison-table.js';
+import { renderBrandCard } from './brand-card.js';
 import { renderFaq } from './faq.js';
-import { renderHomeSchema } from './schema.js';
+import { renderPageSchema } from './schema.js';
 
-export function renderHomePage({ site, navigation, home, brands, pages, assets, buildDate }) {
-  const updatedDate = home.updated_at || buildDate;
-  const pillarCards = Array.isArray(home.pillar_cards) ? home.pillar_cards : [];
-  const trustPoints = Array.isArray(home.trust_points) ? home.trust_points : [];
+const PILLAR_LABELS = {
+  pagos: 'Finanzas & Pagos',
+  'resena-bonos': 'Análisis de Operador',
+  app: 'Tecnología Móvil',
+  institucional: 'Corporativo',
+};
 
-  const pillarsHtml = pillarCards.map((card) => `
-    <article class="pillar-card">
-      <span class="pill-tag" style="position: absolute; top: 1rem; right: 1rem;">NUEVO</span>
-      <h3 class="pillar-card__title">
-        <a href="${escapeAttr(card.url)}">${escapeHtml(card.title)}</a>
-      </h3>
-      <p class="pillar-card__desc">${escapeHtml(card.description)}</p>
-      <a class="pillar-card__link" href="${escapeAttr(card.url)}">Leer Artículo Completo &rarr;</a>
-    </article>
-  `).join('');
+function pickRelatedPages(currentPage, allPages) {
+  const candidates = (allPages || []).filter(p => p.slug !== currentPage.slug && !p.noindex && p.pillar !== 'institucional');
+  const samePillar = candidates.filter(p => p.pillar === currentPage.pillar);
+  const otherPillars = candidates.filter(p => p.pillar !== currentPage.pillar);
+  return [...samePillar, ...otherPillars].slice(0, 3);
+}
 
-  const trustHtml = trustPoints.map((point) => `
-    <li class="trust-card">
-      <span class="trust-card__check" aria-hidden="true">&#10003;</span>
-      <div>
-        <h3 class="trust-card__title">${escapeHtml(point.title)}</h3>
-        <p class="trust-card__desc">${escapeHtml(point.description)}</p>
-      </div>
-    </li>
-  `).join('');
+export function renderContentPage({ site, navigation, brands, pages, page, assets, buildDate }) {
+  const canonicalPath = `/${page.slug}/`;
+  const breadcrumbs = buildPageBreadcrumbs(page);
+  const featuredBrand = page.featured_brand ? brands.find(b => b.slug === page.featured_brand) || null : null;
+
+  const pillarLabel = PILLAR_LABELS[page.pillar] || 'Noticia';
+  const updatedDate = page.updated_at || page.published_at || buildDate;
+  const tocHtml = renderToc(page.toc);
+  const hasToc = Boolean(tocHtml);
+  const relatedPages = pickRelatedPages(page, pages);
+
+  const relatedHtml = relatedPages.length > 0 ? `
+<section class="related-section" aria-labelledby="titulo-relacionadas" style="margin-top: 3rem; border-top: 4px solid var(--color-primary); padding-top: 2rem;">
+  <h2 id="titulo-relacionadas" style="margin-bottom: 1.5rem;">Historias Relacionadas</h2>
+  <div class="related-grid">
+    ${relatedPages.map(relPage => `
+      <article class="related-card">
+        <span class="pill-tag" style="margin-bottom: 0.5rem;">${escapeHtml(PILLAR_LABELS[relPage.pillar] || 'Guía')}</span>
+        <h3 class="related-card__title">
+          <a href="/${escapeAttr(relPage.slug)}/">${escapeHtml(relPage.title || relPage.h1)}</a>
+        </h3>
+      </article>`).join('')}
+  </div>
+</section>` : '';
+
+  const heroImageHtml = page.hero_image ? `
+  <figure class="article-hero-media" style="margin-bottom: 2rem; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border);">
+    <img src="${escapeAttr(page.hero_image)}" alt="${escapeAttr(page.h1)}" width="960" height="540" decoding="async" />
+  </figure>` : '';
 
   const content = `
-<!-- Manchete Principal (Hero) -->
-<section class="hero">
-  <div class="container hero__inner">
-    <div class="hero__meta">
-      <span class="pill-tag" style="background: #fff; color: var(--color-primary);">ÚLTIMA HORA</span>
-      <span class="hero__updated">Actualizado: <time datetime="${escapeAttr(updatedDate)}">${escapeHtml(formatDateEsMx(updatedDate))}</time></span>
-    </div>
-    <h1 class="hero__title">${escapeHtml(home.hero_title)}</h1>
-    <p class="hero__subtitle">${escapeHtml(home.hero_subtitle)}</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary btn--lg" href="#ranking-casas">Ver Ranking Oficial</a>
-    </div>
-  </div>
-</section>
-
-<div class="container page-stack">
-  
-  <!-- Tabela com visual de "Placar / Ranking" -->
-  <div id="ranking-casas" style="scroll-margin-top: 100px;">
-    ${renderComparisonTable({ brands, site, title: home.table_title, intro: home.table_intro })}
-  </div>
-
-  <!-- Últimas Notícias / Guias -->
-  <section class="pillars-section" aria-labelledby="titulo-noticias">
-    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
-      <div>
-        <h2 id="titulo-noticias">Titulares y Guías</h2>
-        <p class="section-intro">Análisis profundo sobre métodos de pago y bonos en México.</p>
+<article class="page-article">
+  <!-- Cabeçalho da Notícia -->
+  <header class="page-header">
+    <div class="container">
+      ${renderBreadcrumbs(breadcrumbs)}
+      <span class="pill-tag" style="background: var(--color-white); color: var(--color-primary); margin-bottom: 1rem;">${escapeHtml(pillarLabel)}</span>
+      <h1 class="page-header__title" style="font-size: var(--text-3xl);">${escapeHtml(page.h1)}</h1>
+      ${page.intro ? `<p class="page-header__intro">${escapeHtml(page.intro)}</p>` : ''}
+      
+      <div class="article-meta" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+        <span>Por <strong>Redacción Mocaplay</strong></span>
+        <span class="article-meta__sep" aria-hidden="true">|</span>
+        <span><time datetime="${escapeAttr(updatedDate)}">${escapeHtml(formatDateEsMx(updatedDate))}</time></span>
       </div>
     </div>
-    <div class="pillars-grid">
-      ${pillarsHtml}
-    </div>
-  </section>
+  </header>
 
-  <!-- EEAT - Caixa Escura Estilo Footer de Portal -->
-  <section class="trust-section" aria-labelledby="titulo-confianza">
-    <div class="section-header">
-      <h2 id="titulo-confianza">Estándar Editorial Mocaplay</h2>
-      <p class="section-intro">Nuestra metodología para evaluar plataformas en México.</p>
-    </div>
-    <ul class="trust-grid">
-      ${trustHtml}
-    </ul>
-    <div class="trust-section__links">
-      <a class="btn btn--outline" href="/sobre-nosotros/">Conoce al equipo</a>
-      <a class="btn btn--outline" href="/juego-responsable/">Juego Responsable (+18)</a>
-    </div>
-  </section>
+  <div class="container page-stack">
+    ${heroImageHtml}
+    ${featuredBrand ? renderBrandCard({ brand: featuredBrand, site }) : ''}
+    ${page.show_comparison_table ? renderComparisonTable({ brands, site, title: 'Ranking Actualizado', intro: 'Los mejores operadores evaluados por nuestro equipo.' }) : ''}
 
-  ${renderFaq(home.faq, 'Preguntas Frecuentes')}
-</div>`;
+    <div class="content-layout${hasToc ? ' content-layout--with-toc' : ''}">
+      ${hasToc ? `<aside class="content-sidebar">${tocHtml}</aside>` : ''}
+      <div class="prose">
+        ${page.contentHtml}
+      </div>
+    </div>
 
-  const schemaHtml = renderHomeSchema({ site, home });
+    ${renderFaq(page.faq)}
+    ${relatedHtml}
+  </div>
+</article>`;
+
+  const schemaHtml = renderPageSchema({ site, page, breadcrumbs, featuredBrand, buildDate });
+  const ogType = page.schema_type === 'WebPage' ? 'website' : 'article';
 
   return renderLayout({
     site, navigation, brands, pages, assets,
-    metaTitle: home.meta_title || site.site_name,
-    metaDescription: home.meta_description || home.hero_subtitle,
-    canonicalPath: '/',
-    ogType: 'website',
-    currentPath: '/',
+    metaTitle: page.meta_title,
+    metaDescription: page.meta_description,
+    canonicalPath,
+    ogType,
+    ogImage: page.hero_image || site.og_default_image,
+    noindex: Boolean(page.noindex),
+    currentPath: canonicalPath,
     schemaHtml,
-    showStickyCta: true,
+    showStickyCta: page.pillar !== 'institucional',
     content,
   });
 }
