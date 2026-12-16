@@ -1,71 +1,68 @@
 /* ==========================================================================
-   BASE.CSS — Variáveis de design, reset acessível e tipografia do sistema
-   (Compilado inline como CSS crítico no <head>)
+   BASE.CSS — Design "Sports Portal" (Preto, Vermelho e Branco)
    ========================================================================== */
 
 :root {
-  /* Paleta editorial confiável — Contraste WCAG AA verificado */
-  --color-primary: #0f2942;
-  --color-primary-dark: #0a1c2e;
-  --color-primary-light: #1c466d;
-  --color-accent: #0e7a53;
-  --color-accent-hover: #0a5e40;
-  --color-accent-soft: #e6f5ef;
-  --color-gold: #9a4706;
-  --color-gold-bg: #fef3c7;
-  --color-danger: #b91c1c;
-  --color-danger-bg: #fef2f2;
+  /* Paleta Portal Esportivo (Mocaplay) */
+  --color-primary: #000000; /* Preto absoluto */
+  --color-primary-dark: #111111; /* Preto suavizado para fundos */
+  --color-primary-light: #222222;
+  
+  --color-accent: #e60000; /* Vermelho vibrante esportivo */
+  --color-accent-hover: #b30000; /* Vermelho escuro para interações */
+  --color-accent-soft: #fdf2f2; /* Fundo vermelho super claro */
+  
+  --color-gold: #b48600;
+  --color-gold-bg: #fff9e6;
+  --color-danger: #e60000;
+  --color-danger-bg: #fdf2f2;
 
-  /* Neutros */
-  --color-bg: #f6f8fa;
+  /* Neutros de alto contraste */
+  --color-bg: #f4f5f7; /* Cinza muito claro para o fundo do site (destaca os cards brancos) */
   --color-surface: #ffffff;
-  --color-surface-alt: #eef3f7;
-  --color-border: #d5dfe9;
-  --color-text: #132232;
-  --color-text-muted: #4a5d70;
+  --color-surface-alt: #f0f0f0;
+  --color-border: #e0e0e0;
+  --color-text: #1a1a1a;
+  --color-text-muted: #666666;
   --color-white: #ffffff;
 
-  /* Tipografia 100% sistema (zero fontes externas) */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Tipografia: Fontes de sistema, porém forçando pesos maiores para títulos */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Escala tipográfica fluida */
-  --text-xs: 0.8125rem;
+  /* Escala tipográfica fluida (títulos maiores como jornais) */
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: clamp(1.45rem, 2.6vw, 1.85rem);
-  --text-3xl: clamp(1.75rem, 3.6vw, 2.5rem);
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 3vw, 2.25rem);
+  --text-3xl: clamp(2rem, 4vw, 3rem);
 
-  /* Espaçamento e raios */
+  /* Espaçamento e raios (bordas mais retas/quadradas típicas de portais de notícias) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 3px rgba(15, 41, 66, 0.08);
-  --shadow-md: 0 6px 18px rgba(15, 41, 66, 0.09);
+  /* Sombras limpas para destacar cards do fundo cinza */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
 
-  --container-max: 1120px;
-  --header-height: 66px;
+  --container-max: 1200px; /* Layout mais largo (estilo portal) */
+  --header-height: 70px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   font-size: 100%;
@@ -77,99 +74,60 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
-img,
-svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
+img, svg { max-width: 100%; height: auto; display: block; }
 
 a {
-  color: var(--color-primary-light);
-  text-decoration-thickness: 1.5px;
+  color: var(--color-accent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 2px;
 }
 
-a:hover {
-  color: var(--color-primary);
-}
+a:hover { color: var(--color-primary); }
 
-/* Foco visível acessível para teclado */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
-h1,
-h2,
-h3,
-h4 {
+/* Títulos pesados e impactantes */
+h1, h2, h3, h4 {
   color: var(--color-primary);
-  line-height: 1.25;
+  line-height: 1.15;
   margin-top: 0;
-  font-weight: 700;
+  font-weight: 800;
+  text-transform: uppercase; /* Dá o ar de manchete de jornal esportivo */
 }
 
-h1 {
-  font-size: var(--text-3xl);
-  letter-spacing: -0.02em;
-}
+h1 { font-size: var(--text-3xl); letter-spacing: -0.03em; }
+h2 { font-size: var(--text-2xl); letter-spacing: -0.02em; scroll-margin-top: calc(var(--header-height) + 2rem); }
+h3 { font-size: var(--text-xl); text-transform: none; font-weight: 700; scroll-margin-top: calc(var(--header-height) + 2rem); }
 
-h2 {
-  font-size: var(--text-2xl);
-  letter-spacing: -0.015em;
-  scroll-margin-top: calc(var(--header-height) + 1.25rem);
-}
+p { margin-top: 0; margin-bottom: var(--space-4); }
 
-h3 {
-  font-size: var(--text-xl);
-  scroll-margin-top: calc(var(--header-height) + 1.25rem);
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: var(--space-4);
-}
-
-/* Skip link para acessibilidade por teclado */
 .skip-link {
   position: absolute;
   top: -100px;
   left: var(--space-4);
   z-index: 1000;
-  background: var(--color-primary);
+  background: var(--color-accent);
   color: var(--color-white);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
+.skip-link:focus { top: var(--space-3); }
 
-.skip-link:focus {
-  top: var(--space-3);
-  color: var(--color-white);
-}
-
-/* Respeita preferência de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
