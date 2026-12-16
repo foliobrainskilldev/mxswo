@@ -1,10 +1,5 @@
 # ==============================================================================
 # CABEÇALHOS HTTP — CLOUDFLARE PAGES
-# Documentação: https://developers.cloudflare.com/pages/configuration/headers/
-#
-# IMPORTANTE ANTES DE PUBLICAR:
-# No bloco /admin/* abaixo, substitua `https://SEU-WORKER.workers.dev` pela URL
-# real do seu Worker `sveltia-cms-auth` (ex.: https://sveltia-auth.sua-conta.workers.dev).
 # ==============================================================================
 
 # 1) Cabeçalhos globais de segurança para todo o site público
@@ -29,8 +24,7 @@
   Cache-Control: no-store
 
 # 5) Bloco separado para o Sveltia CMS (/admin/*)
-# Permite apenas CDN oficial do Sveltia (unpkg), API/mídia do GitHub e Worker de OAuth
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://unpkg.com https://api.github.com https://github.com https://raw.githubusercontent.com https://SEU-WORKER.workers.dev; frame-src 'self' https://github.com https://SEU-WORKER.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com https://SEU-WORKER.workers.dev; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://unpkg.com https://api.github.com https://github.com https://raw.githubusercontent.com; frame-src 'self' https://github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'none'

@@ -1,23 +1,17 @@
 # ==============================================================================
 # CONFIGURAÇÃO DO SVELTIA CMS
-# Labels e instruções em português; conteúdo salvo em espanhol mexicano (es-MX).
-# Substitua os placeholders abaixo antes de colocar em produção:
-#   - USUARIO/REPOSITORIO  -> dono e nome do repositório no GitHub
-#   - SEU-WORKER           -> subdomínio do Worker sveltia-cms-auth no Cloudflare
-#   - SEU-DOMINIO.mx       -> domínio final do site em produção
 # ==============================================================================
 
 backend:
   name: github
-  repo: USUARIO/REPOSITORIO
+  repo: foliobrainskilldev/mxswo
   branch: main
-  base_url: https://SEU-WORKER.workers.dev
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-site_url: https://SEU-DOMINIO.mx
-display_url: https://SEU-DOMINIO.mx
+site_url: https://mxswo.pages.dev
+display_url: https://mxswo.pages.dev
 
 locale: pt
 
@@ -27,13 +21,6 @@ slug:
   sanitize_replacement: "-"
 
 collections:
-  # ----------------------------------------------------------------------------
-  # 1) MARCAS (exatamente 5 arquivos JSON em content/brands)
-  # Regra validada pelo build:
-  #   - Ranks 1 a 5 sem repetição
-  #   - Rank 1: is_affiliate = true e affiliate_url preenchida
-  #   - Ranks 2 a 5: is_affiliate = false e direct_url preenchida
-  # ----------------------------------------------------------------------------
   - name: brands
     label: Marcas
     label_singular: Marca
@@ -79,10 +66,6 @@ collections:
         default: false
         hint: "Ative SOMENTE para a marca na posição 1. Para posições 2 a 5, mantenha desativado."
 
-      # Nota técnica: Sveltia CMS ainda não oculta campos planos irmãos por condição booleana.
-      # Preencha affiliate_url apenas quando "É link de afiliado?" estiver ativo e direct_url
-      # apenas quando estiver desativado. O script scripts/lib/validate.js bloqueia o build
-      # caso a regra de afiliação/rank seja violada.
       - label: URL de afiliado (somente se for afiliado — posição 1)
         name: affiliate_url
         widget: string
@@ -114,7 +97,7 @@ collections:
       - label: Detalhes do bônus (es-MX)
         name: bonus_details
         widget: text
-        hint: "Condições principais do bônus, rollover e prazos verificados."
+        hint: "Condições principales do bônus, rollover e prazos verificados."
 
       - label: Avaliação (0.0 a 5.0)
         name: rating
@@ -194,13 +177,10 @@ collections:
         format: "YYYY-MM-DD"
         hint: "Data em que bônus, pagamentos e licença foram verificados pela última vez."
 
-  # ----------------------------------------------------------------------------
-  # 2) PÁGINAS (arquivos Markdown com frontmatter em content/pages)
-  # ----------------------------------------------------------------------------
   - name: pages
     label: Páginas
     label_singular: Página
-    description: "Páginas de conteúdo nos 4 pilares (pagamentos, review/bônus, app e institucional). Todo o texto público deve estar em espanhol mexicano (es-MX)."
+    description: "Páginas de conteúdo nos 4 pilares (pagamentos, review/bônus, app e institucional)."
     folder: content/pages
     extension: md
     format: frontmatter
@@ -250,7 +230,7 @@ collections:
         name: pillar
         widget: select
         options:
-          - label: "Pagamentos locais (OXXO / SPEI)"
+          - label: "Pagamentos locales (OXXO / SPEI)"
             value: pagos
           - label: "Review e Bônus"
             value: resena-bonos
@@ -340,9 +320,6 @@ collections:
         widget: markdown
         hint: "Use títulos H2 (##) e H3 (###) para gerar automaticamente o sumário (TOC)."
 
-  # ----------------------------------------------------------------------------
-  # 3) CONFIGURAÇÕES (singletons JSON em content/settings)
-  # ----------------------------------------------------------------------------
   - name: settings
     label: Configurações
     description: "Configurações globais do site, menus de navegação e conteúdo da página inicial."
@@ -383,7 +360,6 @@ collections:
             name: cloudflare_analytics_token
             widget: string
             required: false
-            hint: "Deixe em branco para não injetar o beacon do Cloudflare Web Analytics."
 
           - label: Aviso curto de afiliação — acima da tabela (es-MX)
             name: affiliate_disclosure_short
@@ -406,7 +382,6 @@ collections:
             name: responsible_gambling_helpline
             widget: string
             required: false
-            hint: "Informe o telefone/site oficial verificado de apoio à ludopatia no México ou mantenha [VERIFICAR]."
 
           - label: E-mail de contato editorial
             name: contact_email
@@ -429,7 +404,6 @@ collections:
               - label: URL relativa
                 name: url
                 widget: string
-                hint: "Sempre comece e termine com barra. Ex.: /1win-mexico-opiniones/"
 
           - label: Grupos de links do rodapé
             name: footer_groups
